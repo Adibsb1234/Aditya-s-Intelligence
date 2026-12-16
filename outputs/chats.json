@@ -1,0 +1,24 @@
+{
+  "b669976ee0": {
+    "title": "appinventiv technologies",
+    "messages": [
+      {
+        "role": "user",
+        "content": "appinventiv technologies"
+      },
+      {
+        "role": "assistant",
+        "content": "**Appinventiv Technologies** is a well-known global software development and digital transformation company. They specialize in building custom mobile apps, web applications, and leveraging emerging tech like AI, blockchain, and cloud computing. \n\nHere are a few quick facts about them:\n* **Services:** Mobile app development (iOS/Android), web development, UI/UX design, product engineering, and AI/ML solutions.\n* **Scale:** They've been around for over a decade and have worked with a wide range of clients, from startups to Fortune 500 companies (like Domino's, Adidas, and IKEA).\n* **Headquarters:** Noida, India, with additional offices in the US, UK, UAE, and Australia.\n\nAre you looking for specific information about them—like their hiring process, development services, or something else?"
+      },
+      {
+        "role": "user",
+        "content": "weather condition in noida"
+      },
+      {
+        "role": "assistant",
+        "content": "I don't have access to real-time data, so I can't check the current weather in Noida for you right now. \n\nI'd recommend checking a live weather app or website like Google Weather, AccuWeather, or Weather.com for the most up-to-date conditions!"
+      }
+    ],
+    "updated": 1797406743.20851
+  }
+}

@@ -1,4 +1,4 @@
-from typing import List, Dict, Any
+from typing import List, Dict, Any, Optional
 from .builder import build_prompt
 from .executor import LLMExecutor
 from .parser import OutputParser
@@ -9,9 +9,9 @@ logger = get_logger(__name__)
 class ScamDetector:
     """Orchestrates the scam detection pipeline."""
 
-    def __init__(self, strategy: str = "react") -> None:
-        """Initializes the pipeline components."""
-        self.executor = LLMExecutor()
+    def __init__(self, strategy: str = "react", model: Optional[str] = None) -> None:
+        """Initializes the pipeline components. model=None uses the default from config."""
+        self.executor = LLMExecutor(model)
         self.parser = OutputParser()
         self.strategy = strategy
         logger.info(f"Initialized ScamDetector with strategy: {self.strategy}")

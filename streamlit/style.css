@@ -1,0 +1,219 @@
+/* AI:- Aditya's Intelligence — app styling. Re-read on every rerun, so edits show up on save. */
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@800;900&family=Space+Grotesk:wght@400;500;700&display=swap');
+
+:root {
+  --bg: #0B0D17;
+  --cyan: #00F5FF;
+  --violet: #7B61FF;
+  --pink: #FF3CAC;
+  --glass: rgba(255, 255, 255, 0.04);
+  --glass-border: rgba(255, 255, 255, 0.08);
+  --text-dim: #9AA0B4;
+  --brand-gradient: linear-gradient(90deg, var(--cyan), var(--violet), var(--pink), var(--cyan));
+}
+
+/* ---------- Animated background ---------- */
+html, body { background: var(--bg); }
+.stApp { background: transparent; }
+[data-testid="stAppViewContainer"], [data-testid="stMain"], [data-testid="stHeader"] {
+  background: transparent !important;
+}
+
+/* Slowly drifting aurora glow */
+.stApp::before {
+  content: ""; position: fixed; inset: -25%; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(circle at 25% 25%, rgba(123, 97, 255, 0.30), transparent 32%),
+    radial-gradient(circle at 75% 35%, rgba(0, 245, 255, 0.18), transparent 30%),
+    radial-gradient(circle at 55% 80%, rgba(255, 60, 172, 0.20), transparent 32%);
+  filter: blur(60px);
+  animation: aurora 22s ease-in-out infinite alternate;
+}
+/* Faint grid that fades out towards the edges */
+.stApp::after {
+  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 48px 48px;
+  -webkit-mask-image: radial-gradient(ellipse at 50% 30%, black 20%, transparent 75%);
+  mask-image: radial-gradient(ellipse at 50% 30%, black 20%, transparent 75%);
+}
+@keyframes aurora {
+  0%   { transform: translate(0, 0) rotate(0deg) scale(1); }
+  50%  { transform: translate(4%, -3%) rotate(8deg) scale(1.08); }
+  100% { transform: translate(-4%, 3%) rotate(-6deg) scale(1); }
+}
+
+/* ---------- Layout ---------- */
+.block-container { padding-top: 2.2rem; padding-bottom: 2rem; max-width: 1100px; }
+html, body, [class*="st-"], .stMarkdown, button, input, textarea { font-family: 'Space Grotesk', sans-serif; }
+
+/* ---------- Heading ---------- */
+.hero { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.35em; margin: 0 0 0.2rem; line-height: 1.1; }
+.hero-ai, .hero .hl, .grad-text {
+  background: var(--brand-gradient); background-size: 300% 100%;
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent; color: transparent;
+  animation: hero-shift 6s linear infinite;
+}
+.hero-ai {
+  font-family: 'Orbitron', sans-serif; font-weight: 900;
+  font-size: clamp(2.6rem, 6vw, 4.2rem); letter-spacing: 0.06em;
+  filter: drop-shadow(0 0 18px rgba(123, 97, 255, 0.6));
+}
+.hero-sep { font-family: 'Orbitron', sans-serif; font-weight: 800; font-size: clamp(1.4rem, 3vw, 2.2rem); color: #5c6178; margin-right: 0.15em; }
+.hero-name { font-weight: 700; font-size: clamp(1.6rem, 3.6vw, 2.6rem); color: #F5F7FF; letter-spacing: -0.01em; }
+.hero .hl { font-weight: 700; filter: drop-shadow(0 0 10px rgba(255, 60, 172, 0.45)); }
+.hero-sub { color: var(--text-dim); margin: 0 0 1rem; font-size: 0.95rem; }
+@keyframes hero-shift { from { background-position: 0% 50%; } to { background-position: 300% 50%; } }
+
+/* ---------- Section switcher (tab-style segmented control) ---------- */
+[data-testid="stButtonGroup"] { margin-bottom: 0.6rem; }
+[data-testid="stButtonGroup"] button {
+  background: var(--glass); border: 1px solid var(--glass-border);
+  backdrop-filter: blur(10px); padding: 0.45rem 1.1rem;
+}
+[data-testid="stButtonGroup"] button[kind$="Active"] {
+  background: linear-gradient(135deg, rgba(123, 97, 255, 0.35), rgba(255, 60, 172, 0.25));
+  border-color: rgba(123, 97, 255, 0.7); color: #fff;
+  box-shadow: 0 0 18px rgba(123, 97, 255, 0.35);
+}
+
+/* ---------- Welcome screen ---------- */
+.welcome { text-align: center; padding: 2.2rem 0 1.4rem; }
+.welcome-orb {
+  width: 64px; height: 64px; margin: 0 auto 1rem; border-radius: 50%;
+  background: conic-gradient(from 0deg, var(--cyan), var(--violet), var(--pink), var(--cyan));
+  box-shadow: 0 0 40px rgba(123, 97, 255, 0.55);
+  animation: spin 6s linear infinite, float 4s ease-in-out infinite;
+  display: flex; align-items: center; justify-content: center; font-size: 30px;
+}
+.welcome-orb span { animation: spin 6s linear infinite reverse; display: inline-block; }
+.welcome h2 { font-size: 2rem; font-weight: 700; margin: 0; color: #F5F7FF; }
+.welcome p { color: var(--text-dim); margin-top: 0.4rem; }
+@keyframes float { 0%, 100% { translate: 0 0; } 50% { translate: 0 -6px; } }
+@keyframes spin { to { rotate: 360deg; } }
+
+/* Suggestion chips */
+.st-key-suggestions button {
+  background: var(--glass); border: 1px solid var(--glass-border); border-radius: 14px;
+  min-height: 4.6rem; text-align: left; justify-content: flex-start; padding: 0.7rem 1rem;
+  backdrop-filter: blur(10px); transition: all 0.2s ease;
+}
+.st-key-suggestions button:hover {
+  border-color: rgba(123, 97, 255, 0.7); transform: translateY(-2px);
+  box-shadow: 0 6px 24px rgba(123, 97, 255, 0.25); color: #fff;
+}
+
+/* ---------- Chat messages ---------- */
+[data-testid="stChatMessage"] {
+  background: var(--glass); border: 1px solid var(--glass-border);
+  border-radius: 16px; padding: 0.9rem 1.1rem; backdrop-filter: blur(10px);
+  margin-bottom: 0.6rem; animation: rise 0.3s ease-out;
+}
+@keyframes rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+/* ---------- Pinned chat input ---------- */
+[data-testid="stBottom"] > div { background: linear-gradient(to top, var(--bg) 70%, transparent) !important; }
+[data-testid="stChatInput"] {
+  border-radius: 18px !important; border: 1px solid rgba(123, 97, 255, 0.45) !important;
+  background: rgba(20, 22, 38, 0.85) !important; backdrop-filter: blur(12px);
+  box-shadow: 0 0 28px rgba(123, 97, 255, 0.18);
+}
+
+/* ---------- "Thinking" loader ---------- */
+.thinking { display: flex; align-items: center; gap: 0.7rem; padding: 0.15rem 0; }
+.thinking-orb {
+  width: 22px; height: 22px; border-radius: 50%;
+  background: conic-gradient(from 0deg, var(--cyan), var(--violet), var(--pink), transparent 80%);
+  -webkit-mask: radial-gradient(circle, transparent 45%, black 47%);
+  mask: radial-gradient(circle, transparent 45%, black 47%);
+  animation: spin 0.9s linear infinite;
+  filter: drop-shadow(0 0 6px rgba(123, 97, 255, 0.8));
+}
+.thinking-text {
+  font-weight: 500;
+  background: linear-gradient(90deg, var(--text-dim) 0%, #fff 50%, var(--text-dim) 100%);
+  background-size: 200% 100%; -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent; animation: shimmer 1.6s linear infinite;
+}
+.thinking-dots { display: inline-flex; gap: 4px; }
+.thinking-dots i {
+  width: 6px; height: 6px; border-radius: 50%; background: var(--violet);
+  animation: bounce 1.2s ease-in-out infinite;
+}
+.thinking-dots i:nth-child(2) { animation-delay: 0.15s; background: var(--pink); }
+.thinking-dots i:nth-child(3) { animation-delay: 0.3s; background: var(--cyan); }
+@keyframes shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+@keyframes bounce { 0%, 80%, 100% { transform: translateY(0); opacity: 0.5; } 40% { transform: translateY(-6px); opacity: 1; } }
+
+/* ---------- Sidebar ---------- */
+[data-testid="stSidebar"] {
+  background: rgba(13, 15, 28, 0.78) !important; backdrop-filter: blur(16px);
+  border-right: 1px solid var(--glass-border);
+}
+[data-testid="stSidebarUserContent"] { padding-top: 0.5rem; }
+
+/* Stretch the sidebar's content to full height so the footer can sit at the bottom */
+[data-testid="stSidebarContent"] { display: flex; flex-direction: column; }
+[data-testid="stSidebarUserContent"] { flex: 1 0 auto; display: flex; flex-direction: column; padding-bottom: 1rem; }
+[data-testid="stSidebarUserContent"] > div { flex: 1 0 auto; display: flex; flex-direction: column; }
+[data-testid="stSidebarUserContent"] > div > [data-testid="stVerticalBlock"] { flex: 1 0 auto; }
+/* Footer: pushed to the bottom; stays visible (sticky) when the chat list is long */
+.st-key-sb_footer {
+  margin-top: auto; position: sticky; bottom: 0; z-index: 2; gap: 0.6rem;
+  padding: 0.8rem 0 1rem; background: linear-gradient(to top, rgba(13, 15, 28, 0.98) 80%, transparent);
+}
+.sb-label { color: var(--text-dim); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em; margin: 1rem 0 0.3rem; }
+
+/* All sidebar buttons: left-aligned, single line, tidy spacing */
+[data-testid="stSidebar"] .stButton button {
+  justify-content: flex-start; text-align: left; border-radius: 10px;
+  padding: 0.4rem 0.7rem; min-height: 2.3rem;
+}
+/* Long chat titles: cut off with "…" inside the button instead of overflowing */
+[data-testid="stSidebar"] .stButton button { overflow: hidden; max-width: 100%; }
+[data-testid="stSidebar"] .stButton button > div { min-width: 0; max-width: 100%; overflow: hidden; }
+[data-testid="stSidebar"] .stButton button p {
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; max-width: 100%;
+}
+[data-testid="stSidebar"] [data-testid="stColumn"] { min-width: 0; }
+[data-testid="stSidebar"] .stButton button[kind="primary"] {
+  background: linear-gradient(135deg, var(--violet), var(--pink)); border: none; justify-content: center;
+}
+[data-testid="stSidebar"] .stButton button[kind="tertiary"]:hover { background: rgba(255, 255, 255, 0.06); }
+[data-testid="stSidebar"] .stButton button[kind="secondary"] { background: rgba(123, 97, 255, 0.18); border-color: rgba(123, 97, 255, 0.45); }
+[data-testid="stSidebar"] [data-testid="stHorizontalBlock"] { gap: 0.2rem; }
+/* "Clear all chats": a bordered, clearly clickable box that turns red on hover */
+[data-testid="stSidebar"] .st-key-clear_all .stButton button[kind] {
+  justify-content: center; background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.14); color: #E4E6F0; min-height: 2.5rem;
+  transition: all 0.15s ease;
+}
+[data-testid="stSidebar"] .st-key-clear_all .stButton button[kind]:hover {
+  background: rgba(255, 75, 75, 0.12); border-color: rgba(255, 75, 75, 0.6); color: #FF7A7A;
+}
+/* Delete "✕" buttons: compact and muted until hovered */
+[data-testid="stSidebar"] [class*="st-key-del_"] button { justify-content: center; padding: 0.4rem; color: var(--text-dim); }
+[data-testid="stSidebar"] [class*="st-key-del_"] button:hover { color: var(--pink); }
+
+.sb-footer {
+  display: flex; align-items: center; gap: 0.7rem; padding: 0.7rem;
+  border: 1px solid var(--glass-border); border-radius: 12px; background: var(--glass);
+}
+.sb-avatar {
+  width: 34px; height: 34px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  font-weight: 700; color: #fff; background: linear-gradient(135deg, var(--cyan), var(--violet));
+}
+.sb-user { color: #F5F7FF; font-weight: 600; line-height: 1.2; white-space: nowrap; }
+.sb-sub { color: var(--text-dim); font-size: 0.78rem; white-space: nowrap; }
+
+/* ---------- Primary buttons in the main area (Analyze, Evaluate) ---------- */
+.stMain .stButton button[kind="primary"], .stMain [data-testid="stDownloadButton"] button {
+  background: linear-gradient(135deg, var(--violet), var(--pink)); border: none; color: #fff;
+  box-shadow: 0 4px 18px rgba(123, 97, 255, 0.35); transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.stMain .stButton button[kind="primary"]:hover {
+  transform: translateY(-1px); box-shadow: 0 6px 24px rgba(255, 60, 172, 0.4); color: #fff;
+}

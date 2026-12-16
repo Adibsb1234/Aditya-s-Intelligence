@@ -13,6 +13,7 @@ def load_prompt(filename: str) -> str:
 
 # Available prompt templates
 PROMPT = load_prompt("react.md") # <-- Edit this to use different prompts
+CHAT_PROMPT = load_prompt("chat.md")  # System prompt for the chat assistant
 
 def generate_prompt(user_input: str) -> str:
     """

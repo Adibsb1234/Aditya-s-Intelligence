@@ -1,5 +1,6 @@
 from typing import Dict, Any
 from utils import get_logger, extract_json_from_text
+from llm.parser import validate_output
 
 logger = get_logger(__name__)
 
@@ -31,10 +32,16 @@ class OutputParser:
         
         if parsed_json:
             logger.info("Successfully parsed LLM output to JSON.")
-            # TODO: HW1 [Medium] - Unchecked output. This returns whatever JSON the model wrote: a missing "intent",
-            # or a label like "Probably scam", goes straight to the app and the metrics. One file in llm/ was written
-            # to check exactly this, but nothing calls it. Find it, and decide where it should be called. (Session 6: Pydantic)
-            return parsed_json
+            try:
+                return validate_output(parsed_json).model_dump()
+            except ValueError as e:
+                logger.warning(f"LLM output failed validation: {e}")
+                return {
+                    "label": "Uncertain",
+                    "reasoning": f"Failed to validate response: {e}",
+                    "intent": "Could not determine",
+                    "risk_factors": ["invalid_output"]
+                }
         else:
             logger.warning("No JSON found in LLM output.")
             # Return fallback result
